@@ -32,7 +32,7 @@ export function PageHero({
     <section className={cn("relative overflow-hidden", className)}>
       <Container
         className={cn(
-          "page-hero-grid relative grid items-center gap-10 pt-8 pb-20 sm:pt-10 sm:pb-24",
+          "page-hero-grid relative grid items-center gap-10 pt-8 pb-14 sm:pt-10 sm:pb-24",
           Boolean(visual) && "lg:grid-cols-[1.15fr_0.85fr]",
         )}
       >
@@ -53,7 +53,7 @@ export function PageHero({
           </div>
           {actions ? (
             <div
-              className="mt-10 flex animate-fade-up flex-wrap items-center gap-3"
+              className="mt-10 flex animate-fade-up flex-wrap items-center gap-3 max-sm:*:flex-auto"
               style={{ animationDelay: "280ms" }}
             >
               {actions}

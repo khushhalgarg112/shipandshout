@@ -55,7 +55,7 @@ export function Hero() {
           ))}
         </ul>
       }
-      visual={<Object3D shape="waves" />}
+      visual={<Object3D shape="waves" className="mx-auto max-w-[20rem] sm:max-w-none" />}
     />
   );
 }

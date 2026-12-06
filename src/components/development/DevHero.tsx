@@ -33,7 +33,7 @@ export function DevHero() {
           </Button>
         </>
       }
-      visual={<Object3D shape="stack" />}
+      visual={<Object3D shape="stack" className="mx-auto max-w-[17rem] sm:max-w-none" />}
     />
   );
 }

@@ -88,7 +88,8 @@ export function DeviceStack({ className }: { className?: string }) {
           <span className="size-2 rounded-full bg-flame" />
           {engines.ship.label} · MVP in 4–8 weeks
         </Chip>
-        <Chip className="right-[30%] top-[12%] animate-float [animation-delay:-5s] [transform:translateZ(200px)]">
+        {/* Phones: anchor near the right so the depth-scaled chip can't swing past the left edge. */}
+        <Chip className="right-[6%] top-[12%] sm:right-[30%] animate-float [animation-delay:-5s] [transform:translateZ(200px)]">
           <span className="size-2 rounded-full bg-flame" />
           {engines.shout.label} · launch post live
         </Chip>

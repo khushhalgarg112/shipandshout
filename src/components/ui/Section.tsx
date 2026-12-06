@@ -20,7 +20,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={cn("py-20 sm:py-28", className)}>
+    <section id={id} className={cn("py-16 sm:py-28", className)}>
       {bleed ? children : <Container className={containerClassName}>{children}</Container>}
     </section>
   );

@@ -224,8 +224,10 @@ body {
 .campaign-result { font-size: clamp(2rem, 3.5vw, 3rem); }
 .package-labels { flex-wrap: wrap; }
 .package-labels > p { flex: 1 1 8rem; }
-.contact-rings { width: min(18rem, 100%); aspect-ratio: 1; }
-.contact-email { max-width: 100%; overflow-wrap: anywhere; }
+.contact-rings { width: min(14rem, 100%); aspect-ratio: 1; }
+/* Block-level so the address sits under its "Email" label instead of beside it
+   (the unlayered .touch-target rule would otherwise make it inline-flex). */
+.contact-email { display: flex; max-width: 100%; overflow-wrap: anywhere; }
 .contact-fields { min-width: 0; }
 .contact-fields :is(input, select, textarea) { border-color: var(--color-control-border); }
 .contact-fields [aria-invalid="true"] { border-color: var(--color-flame-deep); }

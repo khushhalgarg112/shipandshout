@@ -29,6 +29,17 @@ uniform float uNight;
 
 const float BOUND = 2.25;
 
+// Camera framing per shape: the largest radius each scene reaches while it
+// animates must project inside the canvas, or it is cut off at the edge.
+// waves: outer ring grows to r ≈ 2.0 → needs ~0.56 of the half-frame, so pull back.
+#if SHAPE == 2
+const float FIT = 1.22;
+#elif SHAPE == 0
+const float FIT = 1.06;
+#else
+const float FIT = 1.0;
+#endif
+
 mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 
 float sdTorus(vec3 p, vec2 t){ vec2 q = vec2(length(p.xz) - t.x, p.y); return length(q) - t.y; }
@@ -114,7 +125,7 @@ vec3 shade(vec3 p, vec3 rd, float mat){
 }
 
 void main(){
-  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
+  vec2 uv = FIT * (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
   vec3 ro = vec3(0.0, 0.0, 6.6);
   vec3 rd = normalize(vec3(uv, -1.75));
 

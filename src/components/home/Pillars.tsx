@@ -58,7 +58,7 @@ export function Pillars() {
             className="tilt group night relative flex h-full min-h-[34rem] flex-col overflow-hidden rounded-[2rem] p-8 sm:p-10"
           >
             <span className="tilt-glare" />
-            <Rings className="absolute -top-20 -right-24 size-96 sm:size-[28rem]" />
+            <Rings className="absolute -top-28 -right-32 size-80 sm:-top-20 sm:-right-24 sm:size-[28rem]" />
             <Badge tone="flame" className="self-start">
               {engines.shout.label.toUpperCase()}
             </Badge>
@@ -96,9 +96,13 @@ export function Pillars() {
             className="tilt group relative flex h-full min-h-[34rem] flex-col overflow-hidden rounded-[2rem] border hairline bg-card p-8 sm:p-10"
           >
             <span className="tilt-glare" />
-            <IsoStack className="absolute top-6 right-6 size-40 sm:top-8 sm:right-10 sm:size-48" />
-            <Badge className="self-start">{engines.ship.label.toUpperCase()}</Badge>
-            <h3 className="text-display mt-6 max-w-xs text-4xl text-ink sm:text-5xl">
+            {/* The stack sits in flow beside the badge, so it always has its own space and never
+                covers the heading or copy. Top margin leaves room for the layers to lift on hover. */}
+            <div className="flex items-start justify-between gap-4">
+              <Badge className="self-start">{engines.ship.label.toUpperCase()}</Badge>
+              <IsoStack className="mt-9 mr-2 size-32 shrink-0 sm:mt-6 sm:size-40 lg:size-44" />
+            </div>
+            <h3 className="text-display mt-2 max-w-xs text-4xl text-ink sm:text-5xl">
               Product engineering
             </h3>
             <p className="mt-5 max-w-md leading-relaxed text-ink-muted">

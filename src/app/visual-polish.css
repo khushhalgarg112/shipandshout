@@ -10,6 +10,7 @@
 .hero-description { max-width: 46ch; margin-top: 1.75rem; font-size: 1rem; line-height: 1.75; color: var(--color-ink-muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .hero-actions .button { padding-inline: 1.25rem; }
+@media (max-width: 39.999rem) { .hero-actions > * { flex: 1 1 auto; } }
 .hero-art {
   position: relative;
   min-width: 0;

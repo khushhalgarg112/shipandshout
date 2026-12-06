@@ -36,8 +36,8 @@ export function Footer() {
   return (
     <footer className="site-footer night relative overflow-hidden">
       <Container className="relative pt-20 pb-10 sm:pt-24">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
+          <div className="col-span-2 sm:col-span-1">
             <p className="font-display text-2xl font-semibold tracking-tight text-ink">
               <Wordmark />
             </p>
@@ -53,7 +53,7 @@ export function Footer() {
           <FooterColumn title="Services" links={footerNav.services} />
           <FooterColumn title="Company" links={footerNav.company} />
 
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h2 className="text-eyebrow">Connect</h2>
             <ul className="mt-4 space-y-0.5">
               {socials.map((social) => (

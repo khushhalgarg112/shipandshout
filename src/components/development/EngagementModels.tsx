@@ -127,23 +127,28 @@ export function EngagementModels() {
         ))}
       </div>
       <div className="engagement-comparison mt-14 overflow-x-auto rounded-2xl border hairline" role="region" aria-label="Development engagement comparison" tabIndex={0}>
-        <table className="w-full min-w-[40rem] text-left text-sm">
-          <caption className="p-5 text-left font-semibold text-ink">Development engagement options</caption>
-          <thead className="border-y hairline bg-sunken text-ink">
+        {/* Phones: each row stacks into a block instead of a sideways-scrolling table. */}
+        <table className="w-full text-left text-sm max-sm:block sm:min-w-[40rem]">
+          <caption className="p-5 text-left font-semibold text-ink max-sm:block max-sm:border-b max-sm:hairline">
+            Development engagement options
+          </caption>
+          <thead className="border-y hairline bg-sunken text-ink max-sm:sr-only">
             <tr>
               <th scope="col" className="px-5 py-4">Engagement</th>
               <th scope="col" className="px-5 py-4">Best fit</th>
               <th scope="col" className="px-5 py-4">Billing basis</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="max-sm:block">
             {models.map((model) => (
-              <tr key={model.id} className="border-b hairline last:border-b-0">
-                <th scope="row" className="px-5 py-4 font-medium text-ink">
+              <tr key={model.id} className="border-b hairline last:border-b-0 max-sm:block max-sm:px-5 max-sm:py-4">
+                <th scope="row" className="px-5 py-4 font-medium text-ink max-sm:block max-sm:p-0">
                   <Link href={`#${model.id}`} className="underline underline-offset-4">{model.name}</Link>
                 </th>
-                <td className="px-5 py-4 leading-relaxed text-ink-muted">{model.fit}</td>
-                <td className="px-5 py-4 text-ink-muted">{model.billing}</td>
+                <td className="px-5 py-4 leading-relaxed text-ink-muted max-sm:block max-sm:p-0">{model.fit}</td>
+                <td className="px-5 py-4 text-ink-muted max-sm:mt-2 max-sm:block max-sm:p-0 max-sm:text-xs max-sm:font-medium max-sm:text-flame-deep">
+                  {model.billing}
+                </td>
               </tr>
             ))}
           </tbody>

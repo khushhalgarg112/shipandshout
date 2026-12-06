@@ -32,7 +32,7 @@ export function CtaBand({
           <Reveal delay={0.08}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">{lead}</p>
           </Reveal>
-          <Reveal delay={0.16} className="mt-10 flex flex-wrap items-center gap-3">
+          <Reveal delay={0.16} className="mt-10 flex flex-wrap items-center gap-3 max-sm:*:flex-auto">
             <Button size="lg" variant="flame" href="/contact">
               Start a project
               <ButtonArrow />
@@ -54,7 +54,7 @@ export function CtaBand({
         </div>
 
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <Object3D shape={shape} tone="night" />
+          <Object3D shape={shape} tone="night" className="mx-auto max-w-[18rem] sm:max-w-none" />
           <Link
             href="/contact"
             aria-label="Start a project"
